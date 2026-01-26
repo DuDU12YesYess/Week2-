@@ -21,6 +21,14 @@ const SHOPPING_CART = [
 function getCartTotalAmount() {
   let result = 0;
   // Write your code here
+  for (let i = 0; i<SHOPPING_CART.length; i++){
+    for (let j=0; j<PRODUCTS.length;j++){
+      if (SHOPPING_CART[i].id==PRODUCTS[j].id){
+        let a=PRODUCTS[j].price*SHOPPING_CART[i].quantity;
+        result+=a;
+      }
+    }
+  }
   return result;
 }
 
@@ -37,6 +45,19 @@ function getCartTotalAmount() {
  */
 function addProductToCart(productId) {
   // Write your code here
+  let found = false;
+  for (let i = 0; i<SHOPPING_CART.length;i++){
+    if(productId===SHOPPING_CART[i].id){
+      SHOPPING_CART[i].quantity++;
+      found=true;
+      break;
+    }
+    }
+    if(!found){
+      SHOPPING_CART.push({id: productId, quantity:1});
+    }
+  
+
 }
 
 /**
@@ -55,6 +76,18 @@ function addProductToCart(productId) {
  */
 function removeProductFromCart(productId) {
   // Write your code here
+
+  for (let i =0; i<SHOPPING_CART.length;i++){
+    if (productId===SHOPPING_CART[i].id){
+      if(SHOPPING_CART[i].quantity>=2){
+        SHOPPING_CART[i].quantity--;
+      }else{
+        SHOPPING_CART.splice(i, 1);
+      }
+      break;
+    }
+    
+  }
 }
 
 // --------------------------------------------------------
